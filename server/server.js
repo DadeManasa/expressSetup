@@ -56,6 +56,14 @@ app.delete("/delete",(req,res)=>{
 })
 
 
+app.get("/",(req, res) =>{
+    try{
+        res.status(200).json({msg:"hello"});
+    } catch (error) {
+        res.status(500).json({ msg: error});
+    }
+});
+
 
 app.listen(PORT,()=>{
     console.log(`Server is running at http://localhost:${PORT}`)
